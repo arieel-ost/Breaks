@@ -301,7 +301,6 @@ final class BreakTimer: ObservableObject {
         let finished = mode
         stopTicker()
         remaining = 0
-        playSound()
         postNotification(for: finished)
 
         if finished == .work {
@@ -319,6 +318,12 @@ final class BreakTimer: ObservableObject {
             completedWorkSessions = 0
         }
 
+        if settings.voiceAnnounceEnabled {
+            Announcer.announce(next: upcomingMode(), volume: settings.volume)
+        } else {
+            playSound()
+        }
+
         if settings.autoCycle {
             advanceMode()
             start()
@@ -327,15 +332,18 @@ final class BreakTimer: ObservableObject {
         }
     }
 
-    private func advanceMode() {
-        let next: Mode
+    private func upcomingMode() -> Mode {
         switch mode {
         case .work:
             let done = completedWorkSessions
-            next = (done > 0 && done % settings.sessionsPerCycle == 0) ? .longBreak : .shortBreak
+            return (done > 0 && done % settings.sessionsPerCycle == 0) ? .longBreak : .shortBreak
         case .shortBreak, .longBreak:
-            next = .work
+            return .work
         }
+    }
+
+    private func advanceMode() {
+        let next = upcomingMode()
         mode = next
         settings.lastMode = next.rawValue
         let d = settings.minutes(for: next) * 60

@@ -420,6 +420,8 @@ private struct AppearanceTab: View {
                     .toggleStyle(.switch)
                 Toggle("Floating timer over windows (runs from the mouse, hold ⌥ to catch it)", isOn: $settings.floatingTimerEnabled)
                     .toggleStyle(.switch)
+                Toggle("Say it out loud: work, pause, long pause", isOn: $settings.voiceAnnounceEnabled)
+                    .toggleStyle(.switch)
                 Toggle("Start at login", isOn: Binding(
                     get: { settings.launchAtLogin },
                     set: { settings.setLaunchAtLogin($0) }
