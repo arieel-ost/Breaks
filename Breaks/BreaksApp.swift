@@ -15,6 +15,7 @@ struct BreaksApp: App {
     @NSApplicationDelegateAdaptor(BreaksAppDelegate.self) private var appDelegate
     @StateObject private var timer = BreakTimer()
     @StateObject private var hotkeyManager = HotkeyManager()
+    @StateObject private var floating = FloatingTimerController()
 
     var body: some Scene {
         MenuBarExtra {
@@ -22,6 +23,7 @@ struct BreaksApp: App {
                 .tint(timer.settings.accentColor)
         } label: {
             MenuBarLabel(timer: timer, clock: timer.clock)
+                .onAppear { floating.attach(to: timer) }
         }
         .menuBarExtraStyle(.window)
 

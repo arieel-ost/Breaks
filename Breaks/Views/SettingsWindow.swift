@@ -418,6 +418,8 @@ private struct AppearanceTab: View {
             Section("Window") {
                 Toggle("Flow mode (icon only, no countdown while running)", isOn: $settings.flowMode)
                     .toggleStyle(.switch)
+                Toggle("Floating timer over windows (runs from the mouse, hold ⌥ to catch it)", isOn: $settings.floatingTimerEnabled)
+                    .toggleStyle(.switch)
                 Toggle("Start at login", isOn: Binding(
                     get: { settings.launchAtLogin },
                     set: { settings.setLaunchAtLogin($0) }

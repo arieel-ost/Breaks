@@ -27,6 +27,7 @@ final class TimerSettings: ObservableObject {
     @Published var volume: Double         { didSet { ud.set(volume, forKey: "volume") } }
     @Published var lastMode: String       { didSet { ud.set(lastMode, forKey: "lastMode") } }
     @Published var flowMode: Bool         { didSet { ud.set(flowMode, forKey: "flowMode") } }
+    @Published var floatingTimerEnabled: Bool { didSet { ud.set(floatingTimerEnabled, forKey: "floatingTimerEnabled") } }
     @Published var accentColorHex: String { didSet { ud.set(accentColorHex, forKey: "accentColorHex") } }
     @Published var hasCompletedOnboarding: Bool { didSet { ud.set(hasCompletedOnboarding, forKey: "hasCompletedOnboarding") } }
     @Published var idleDetectionEnabled: Bool { didSet { ud.set(idleDetectionEnabled, forKey: "idleDetectionEnabled") } }
@@ -56,6 +57,7 @@ final class TimerSettings: ObservableObject {
         volume           = (ud.object(forKey: "volume") as? Double) ?? 0.7
         lastMode         = (ud.object(forKey: "lastMode") as? String) ?? BreakTimer.Mode.work.rawValue
         flowMode         = (ud.object(forKey: "flowMode") as? Bool) ?? false
+        floatingTimerEnabled = (ud.object(forKey: "floatingTimerEnabled") as? Bool) ?? true
         let storedAccent = ud.object(forKey: "accentColorHex") as? String
         accentColorHex   = (storedAccent == nil || storedAccent == "AccentColor") ? "#E8B56B" : storedAccent!
         hasCompletedOnboarding = (ud.object(forKey: "hasCompletedOnboarding") as? Bool) ?? false
