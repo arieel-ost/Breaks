@@ -4,7 +4,7 @@
 //
 //  Chime, then a recorded natural voice says what comes next.
 //  Clips live in Breaks/Sounds (made once with the free Google Chirp 3 HD
-//  voice "Leda"). No speech engine runs at run time.
+//  voice "Zephyr"). No speech engine runs at run time.
 //
 
 import AppKit

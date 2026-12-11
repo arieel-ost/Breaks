@@ -29,7 +29,7 @@ for n in 16 32 128 256 512; do
 done
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 
-# Voice clips (natural voice, made with the free Google Chirp 3 HD "Leda")
+# Voice clips (natural voice, made with the free Google Chirp 3 HD "Zephyr")
 cp Breaks/Sounds/*.wav "$APP/Contents/Resources/"
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
