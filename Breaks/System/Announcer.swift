@@ -2,21 +2,22 @@
 //  Announcer.swift
 //  Breaks
 //
-//  Chime, then a voice says what comes next: work, pause or long pause.
-//  Same style as the Mac's hourly time announcement (`say` + system sound).
+//  Chime, then a recorded natural voice says what comes next.
+//  Clips live in Breaks/Sounds (made once with the free Google Chirp 3 HD
+//  voice "Leda"). No speech engine runs at run time.
 //
 
 import AppKit
 
 enum Announcer {
-    static let voice = "Flo (English (US))"
+    private static var current: NSSound?
 
     static func announce(next: BreakTimer.Mode, volume: Double) {
-        let (chime, line): (String, String) = {
+        let (chime, clip): (String, String) = {
             switch next {
-            case .shortBreak: return ("Glass", "Pomodoro done. Take a short pause.")
-            case .longBreak:  return ("Glass", "Great work. Time for a long pause.")
-            case .work:       return ("Hero", "Pause is over. Back to work.")
+            case .shortBreak: return ("Glass", "voice-short-break")
+            case .longBreak:  return ("Glass", "voice-long-break")
+            case .work:       return ("Hero", "voice-work")
             }
         }()
 
@@ -24,16 +25,12 @@ enum Announcer {
             sound.volume = Float(volume)
             sound.play()
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
-            say(line, volume: volume)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            guard let url = Bundle.main.url(forResource: clip, withExtension: "wav"),
+                  let voice = NSSound(contentsOf: url, byReference: true) else { return }
+            voice.volume = Float(volume)
+            current = voice
+            voice.play()
         }
-    }
-
-    static func say(_ text: String, volume: Double) {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-        let vol = String(format: "%.2f", max(0.1, min(1, volume)))
-        p.arguments = ["-v", voice, "[[volm \(vol)]] \(text)"]
-        try? p.run()
     }
 }
